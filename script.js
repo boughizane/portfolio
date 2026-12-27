@@ -70,7 +70,6 @@ D.projects.forEach((p, i) => {
   const card = el("article", { className: "card" },
     el("h3", { textContent: p.title }), el("span", { className: "kind", textContent: p.kind }), info, shot);
   card.style.background = p.color;
-  card.style.top = `${96 + i * 12}px`;
   $("#cards").append(card);
 });
 
@@ -113,7 +112,6 @@ $("#form").addEventListener("submit", e => {
 
 /* ---------- theme ---------- */
 const root = document.documentElement;
-root.classList.toggle("dark", matchMedia("(prefers-color-scheme: dark)").matches);
 $("#theme").onclick = () => root.classList.toggle("dark");
 
 /* ---------- intro: tile wall that raises the initials ---------- */
@@ -161,7 +159,10 @@ $("#theme").onclick = () => root.classList.toggle("dark");
   img.src = D.photo;
   robot.src = D.robot;
   const clear = () => g.clearRect(0, 0, lens.width, lens.height);
+  let hide;
   const move = e => {
+    clearTimeout(hide);
+    if (e.pointerType === "touch") hide = setTimeout(clear, 4000);
     if (!robot.naturalWidth || !img.naturalWidth) return;
     const r = img.getBoundingClientRect(), b = box.getBoundingClientRect();
     // the canvas is bigger than the photo so the circle is never cut off
@@ -178,7 +179,7 @@ $("#theme").onclick = () => root.classList.toggle("dark");
   };
   box.addEventListener("pointermove", move);
   box.addEventListener("pointerdown", move);
-  box.addEventListener("pointerleave", clear);
+  box.addEventListener("pointerleave", e => { if (e.pointerType !== "touch") clear(); });
 })();
 
 /* ---------- background: soft moving contour blobs ---------- */
@@ -238,6 +239,10 @@ function onScroll() {
   if ($("#contact").getBoundingClientRect().top < H * .5) cur = "";
   navLinks.forEach(a => a.classList.toggle("on", a.hash === "#" + cur));
 }
+const stick = () => cards.forEach((c, i) => c.style.top = `${Math.min(96 + i * 12, innerHeight - c.offsetHeight - 12)}px`);
+stick();
+addEventListener("resize", stick);
+document.fonts.ready.then(stick);
 addEventListener("scroll", onScroll, { passive: true });
 addEventListener("resize", onScroll);
 onScroll();
