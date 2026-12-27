@@ -200,3 +200,15 @@ dialog::backdrop{background:#000c}
   .sheet{padding:1.2rem}
 }
 #modal{margin:auto}
+#theme[hidden]+.btn{margin-left:auto}
+.portrait{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#photo{-webkit-user-drag:none;pointer-events:none}
+@media(max-width:760px){
+  .nav{background:var(--card)}
+  .nav nav{background:var(--card)}
+  .about{padding-top:6rem}
+  .statement{font-family:Inter,system-ui,sans-serif;font-size:1.3rem;line-height:1.6}
+  dl{grid-template-columns:1fr;gap:.7rem}
+  dl>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.9rem 1.1rem}
+  dd{max-width:none}
+}

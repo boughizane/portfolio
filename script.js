@@ -112,7 +112,12 @@ $("#form").addEventListener("submit", e => {
 
 /* ---------- theme ---------- */
 const root = document.documentElement;
-$("#theme").onclick = () => root.classList.toggle("dark");
+// "only light" asks browsers not to recolour the light theme. Samsung Internet does it anyway, so no switch there.
+$("#theme").onclick = () => {
+  const dark = root.classList.toggle("dark");
+  root.style.colorScheme = dark ? "dark" : "only light";
+};
+$("#theme").hidden = /SamsungBrowser/i.test(navigator.userAgent);
 
 /* ---------- intro: tile wall that raises the initials ---------- */
 (() => {
@@ -159,10 +164,7 @@ $("#theme").onclick = () => root.classList.toggle("dark");
   img.src = D.photo;
   robot.src = D.robot;
   const clear = () => g.clearRect(0, 0, lens.width, lens.height);
-  let hide;
   const move = e => {
-    clearTimeout(hide);
-    if (e.pointerType === "touch") hide = setTimeout(clear, 4000);
     if (!robot.naturalWidth || !img.naturalWidth) return;
     const r = img.getBoundingClientRect(), b = box.getBoundingClientRect();
     // the canvas is bigger than the photo so the circle is never cut off
@@ -179,12 +181,10 @@ $("#theme").onclick = () => root.classList.toggle("dark");
   };
   box.addEventListener("pointermove", move);
   box.addEventListener("pointerdown", move);
-  if (matchMedia("(hover: none)").matches) setTimeout(() => {
-    if (scrollY > 100) return;
-    const r = img.getBoundingClientRect();
-    move({ pointerType: "touch", clientX: r.left + r.width / 2, clientY: r.top + r.height * .2 });
-  }, 4500);
-  box.addEventListener("pointerleave", e => { if (e.pointerType !== "touch") clear(); });
+  box.addEventListener("pointerleave", clear);
+  box.addEventListener("pointercancel", clear);
+  box.addEventListener("pointerup", e => { if (e.pointerType !== "mouse") clear(); });
+  box.addEventListener("contextmenu", e => e.preventDefault());
 })();
 
 /* ---------- background: soft moving contour blobs ---------- */
