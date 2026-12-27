@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Houssem Boughizen | Embedded Systems & Telecommunications</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="intro"><canvas id="wall"></canvas><button id="skip" class="btn ghost">Skip intro</button></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a class="brand" href="#home"><b data-t="initials"></b><span class="full"></span></a>
+  <nav><a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#education">Education</a></nav>
+  <button id="theme" aria-label="Switch light or dark">◐</button>
+  <a class="btn" href="#contact">Contact me</a>
+</header>
+
+<main>
+  <section id="home" class="hero">
+    <h1><span data-t="firstName"></span><span data-t="lastName"></span></h1>
+    <p class="role" data-t="role"></p>
+    <div class="portrait" id="portrait">
+      <img id="photo" alt="Houssem Boughizen">
+      <canvas id="lens" aria-hidden="true"></canvas>
+      <div id="nophoto"><span data-t="initials"></span><small>Add your photo as assets/photo.png</small></div>
+    </div>
+    <p class="tag" data-t="tagline"></p>
+    <div class="cta"><a class="btn" href="#work">See my work</a><a class="btn ghost" id="cv">Download CV</a></div>
+  </section>
+
+  <section id="about" class="about">
+    <p id="statement" class="statement"></p>
+    <dl id="facts"></dl>
+  </section>
+
+  <section id="skills" class="skills">
+    <h2>What I work with</h2>
+    <div class="split">
+      <div id="skillList"></div>
+      <div class="stage" aria-hidden="true">
+        <div class="stack" id="stack">
+          <div class="layer l1"><span>Hardware</span></div>
+          <div class="layer l2"><span>Firmware</span></div>
+          <div class="layer l3"><span>Network</span></div>
+          <div class="layer l4"><span>Application</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bigword" id="bigword"><div><span>WORK</span></div></section>
+
+  <section id="work" class="work"><div id="cards"></div></section>
+
+  <section class="more"><h2>More builds</h2><ul id="moreList"></ul></section>
+
+  <section class="more"><h2>Moments</h2><div id="gallery" class="gallery"></div></section>
+
+  <section class="more"><h2>Leadership & community</h2><ul id="leadList"></ul></section>
+
+  <section class="more"><h2>Certificates & training</h2><ul id="trainList"></ul></section>
+
+  <section class="more quote"><h2>What my mentor says</h2><blockquote id="quote"></blockquote><p id="quoteBy"></p></section>
+
+  <section id="education" class="edu"><h2>Education</h2><div id="eduList"></div></section>
+
+  <section id="contact" class="contact">
+    <h2>Let's talk</h2>
+    <div class="split">
+      <form id="form">
+        <p>Hi Houssem, I'm <input name="who" placeholder="your name">. I'd like to talk about
+          <select name="what"><option>an internship</option><option>a project</option><option>a job</option><option>something else</option></select>.</p>
+        <textarea name="msg" rows="4" placeholder="Anything else I should know? (optional)"></textarea>
+        <button class="btn" type="submit" id="send">Send</button>
+        <p class="status" id="status" role="status"></p>
+      </form>
+      <ul id="links"></ul>
+    </div>
+    <div class="giant" id="giant"></div>
+  </section>
+</main>
+<div id="draft">Draft: placeholder content</div>
+
+<dialog id="modal" aria-labelledby="mTitle">
+  <div class="sheet">
+    <button type="button" class="close" aria-label="Close">✕</button>
+    <h2 id="mTitle"></h2><p id="mKind"></p><div id="mText"></div>
+    <div id="mPhotos" class="gallery"></div>
+    <p id="mNone">No photos on LinkedIn for this project yet.</p>
+  </div>
+</dialog>
+<dialog id="viewer" aria-label="Photo">
+  <button type="button" class="close" aria-label="Close">✕</button>
+  <img id="big" alt="">
+  <div class="bar"><button type="button" id="prev" aria-label="Previous photo">‹</button><span id="count"></span><button type="button" id="next" aria-label="Next photo">›</button></div>
+</dialog>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
