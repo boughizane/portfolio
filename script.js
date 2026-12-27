@@ -179,6 +179,11 @@ $("#theme").onclick = () => root.classList.toggle("dark");
   };
   box.addEventListener("pointermove", move);
   box.addEventListener("pointerdown", move);
+  if (matchMedia("(hover: none)").matches) setTimeout(() => {
+    if (scrollY > 100) return;
+    const r = img.getBoundingClientRect();
+    move({ pointerType: "touch", clientX: r.left + r.width / 2, clientY: r.top + r.height * .2 });
+  }, 4500);
   box.addEventListener("pointerleave", e => { if (e.pointerType !== "touch") clear(); });
 })();
 
@@ -239,7 +244,11 @@ function onScroll() {
   if ($("#contact").getBoundingClientRect().top < H * .5) cur = "";
   navLinks.forEach(a => a.classList.toggle("on", a.hash === "#" + cur));
 }
-const stick = () => cards.forEach((c, i) => c.style.top = `${Math.min(96 + i * 12, innerHeight - c.offsetHeight - 12)}px`);
+const phone = matchMedia("(max-width:760px)");
+const stick = () => cards.forEach((c, i) => {
+  const [start, step, gap] = phone.matches ? [72, 8, 72] : [96, 12, 12];
+  c.style.top = `${Math.min(start + i * step, innerHeight - c.offsetHeight - gap)}px`;
+});
 stick();
 addEventListener("resize", stick);
 document.fonts.ready.then(stick);
