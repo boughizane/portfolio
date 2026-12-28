@@ -87,6 +87,9 @@ D.projects.forEach((p, i) => {
   $("#cards").append(card);
 });
 
+D.experience.forEach(x => $("#expList").append(el("li", {}, el("h3", { textContent: x.title }),
+  el("span", { textContent: [x.company, x.dates, x.text].filter(Boolean).join(" · ") }))));
+$("#experience").hidden = !D.experience.length;
 D.more.forEach(m => $("#moreList").append(el("li", {}, el("h3", { textContent: m.title }), el("span", { textContent: m.text }), moreButton(m))));
 D.leadership.forEach(m => $("#leadList").append(el("li", {}, el("h3", { textContent: m.title }), el("span", { textContent: m.text }))));
 const thumbs = (list, box, from = 0, to = list.length) => list.slice(from, to).forEach((src, i) => {
