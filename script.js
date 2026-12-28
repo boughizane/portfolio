@@ -39,6 +39,18 @@ function moreButton(p) {
   return b;
 }
 
+function videoButton(p) {
+  const b = el("button", { type: "button", className: "btn", textContent: "▶ Watch video" });
+  b.onclick = () => {
+    const v = $("#clip");
+    if (v.getAttribute("src") !== p.video) Object.assign(v, { poster: p.video.replace(".mp4", ".jpg"), src: p.video });
+    $("#player").showModal();
+    v.play().catch(() => {}); // the controls are there if the browser blocks it
+  };
+  return b;
+}
+$("#player").addEventListener("close", () => $("#clip").pause());
+
 let album = [], at = 0;
 function openPhoto(list, i) {
   album = list; at = (i + list.length) % list.length;
@@ -60,6 +72,7 @@ D.projects.forEach((p, i) => {
   const btns = el("div");
   if (p.url) btns.append(el("a", { className: "btn", href: p.url, target: "_blank", rel: "noopener", textContent: "Open" }));
   if (p.code) btns.append(el("a", { className: "btn", href: p.code, target: "_blank", rel: "noopener", textContent: "See the code" }));
+  if (p.video) btns.append(videoButton(p));
   btns.append(moreButton(p));
   info.append(btns);
   const shot = el("div", { className: "shot", });

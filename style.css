@@ -232,3 +232,7 @@ dialog::backdrop{background:#000c}
   #mPhotos .thumb img{width:100%;height:300px}
   #mArrows{display:none}
 }
+.card .info .btn+.btn{margin-top:.2rem}
+#player{margin:auto;width:min(960px,94vw);background:#000;border-radius:16px;padding:64px 0 0}
+#clip{display:block;width:100%;max-height:calc(90vh - 64px);background:#000}
+#player .close{top:12px;right:12px}

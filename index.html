@@ -7,7 +7,7 @@
 <title>Houssem Boughizen | Embedded Systems & Telecommunications</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <div id="intro"><canvas id="wall"></canvas><button id="skip" class="btn ghost">Skip intro</button></div>
@@ -95,13 +95,17 @@
     <p id="mNone">No photos on LinkedIn for this project yet.</p>
   </div>
 </dialog>
+<dialog id="player" aria-label="Project video">
+  <button type="button" class="close" aria-label="Close">✕</button>
+  <video id="clip" controls playsinline preload="none"></video>
+</dialog>
 <dialog id="viewer" aria-label="Photo">
   <button type="button" class="close" aria-label="Close">✕</button>
   <img id="big" alt="">
   <div class="bar"><button type="button" id="prev" aria-label="Previous photo">‹</button><span id="count"></span><button type="button" id="next" aria-label="Next photo">›</button></div>
 </dialog>
 
-<script src="data.js?v=5"></script>
-<script src="script.js?v=5"></script>
+<script src="data.js?v=6"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>
