@@ -32,8 +32,9 @@ function moreButton(p) {
     $("#mPhotos").replaceChildren();
     thumbs(p.photos, $("#mPhotos"));
     $("#mNone").hidden = p.photos.length > 0;
+    $("#mArrows").hidden = p.photos.length < 2;
     $("#modal").showModal();
-    $("#modal").scrollTop = 0;
+    $("#modal").scrollTop = $("#mPhotos").scrollLeft = 0;
   };
   return b;
 }
@@ -76,13 +77,13 @@ D.projects.forEach((p, i) => {
 D.more.forEach(m => $("#moreList").append(el("li", {}, el("h3", { textContent: m.title }), el("span", { textContent: m.text }), moreButton(m))));
 D.leadership.forEach(m => $("#leadList").append(el("li", {}, el("h3", { textContent: m.title }), el("span", { textContent: m.text }))));
 const thumbs = (list, box, from = 0, to = list.length) => list.slice(from, to).forEach((src, i) => {
-  const b = el("button", { type: "button", className: "thumb" }, el("img", { src, alt: `Photo ${from + i + 1}`, loading: "lazy" }));
+  const b = el("button", { type: "button", className: "thumb" }, el("img", { src, alt: `Photo ${from + i + 1}`, loading: "eager" }));
   b.onclick = () => openPhoto(list, from + i);
   box.append(b);
 });
 thumbs(D.gallery, $("#gallery"));
-$$("#gallery img").forEach(i => i.loading = "eager"); // only a few, and each needs its width to line up in the row
-[["#gPrev", -1], ["#gNext", 1]].forEach(([id, way]) => $(id).onclick = () => $("#gallery").scrollBy({ left: way * $("#gallery").clientWidth * .8, behavior: calm ? "auto" : "smooth" }));
+[["#gPrev", "#gallery", -1], ["#gNext", "#gallery", 1], ["#mPrev", "#mPhotos", -1], ["#mNext", "#mPhotos", 1]].forEach(([id, row, way]) =>
+  $(id).onclick = () => $(row).scrollBy({ left: way * $(row).clientWidth * .8, behavior: calm ? "auto" : "smooth" }));
 D.training.forEach(m => $("#trainList").append(el("li", {}, el("h3", { textContent: m.title }), el("span", { textContent: m.text }))));
 $("#quote").textContent = D.quote.text;
 $("#quoteBy").textContent = D.quote.by;
