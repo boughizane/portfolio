@@ -81,6 +81,8 @@ const thumbs = (list, box, from = 0, to = list.length) => list.slice(from, to).f
   box.append(b);
 });
 thumbs(D.gallery, $("#gallery"));
+$$("#gallery img").forEach(i => i.loading = "eager"); // only a few, and each needs its width to line up in the row
+[["#gPrev", -1], ["#gNext", 1]].forEach(([id, way]) => $(id).onclick = () => $("#gallery").scrollBy({ left: way * $("#gallery").clientWidth * .8, behavior: calm ? "auto" : "smooth" }));
 D.training.forEach(m => $("#trainList").append(el("li", {}, el("h3", { textContent: m.title }), el("span", { textContent: m.text }))));
 $("#quote").textContent = D.quote.text;
 $("#quoteBy").textContent = D.quote.by;
